@@ -21,7 +21,7 @@ steps:
     args:
       - 'build'
       - '--build-arg'
-      - 'BASE_IMAGE=europe-north1-docker.pkg.dev/$PROJECT_ID/intfab-dev-docker/python:3.12-slim@sha256:de5eb75a4869187b44bc50565fd8dce264c3403c3e0910e1c69f368659bf2abe'
+      - 'BASE_IMAGE=europe-north1-docker.pkg.dev/$PROJECT_ID/intfab-dev-docker/python:3.12-alpine-nopip-p20261206@sha256:6c598d2f94d639acf3ae6a26ea7b8e1fed1f0cf8aca5af621e434e63cfa30ac4'
       - '-t'
       - 'europe-north1-docker.pkg.dev/$PROJECT_ID/intfab-dev-docker/ai-scrummaster-boards:$SHORT_SHA'
       - '-f'

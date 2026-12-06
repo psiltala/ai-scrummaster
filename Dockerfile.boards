@@ -1,16 +1,16 @@
 # Azure DevOps Boards entry point (src/boards). Stdlib only: no pip install, no crewai.
 # cloudbuild-boards.yaml overrides BASE_IMAGE with a digest-pinned registry mirror.
-ARG BASE_IMAGE=python:3.12-slim
+# The pip-less Alpine base: nothing installs at build or run time, and no Debian
+# util-linux, sqlite, systemd or apt ships.
+ARG BASE_IMAGE=python:3.12-alpine
 FROM ${BASE_IMAGE}
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PORT=8080
 
-# Take Debian security fixes newer than the pinned base, so the trivy gate passes.
-RUN apt-get update \
-    && apt-get upgrade -y --no-install-recommends \
-    && rm -rf /var/lib/apt/lists/*
+# Take Alpine security fixes newer than the pinned base, so the trivy gate passes.
+RUN apk upgrade --no-cache
 
 WORKDIR /app
 COPY src/__init__.py src/llm_json.py ./src/
